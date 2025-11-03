@@ -93,12 +93,24 @@ numberButtons.forEach(button => {
             num2 = "";
         }
 
-        if (btn.classList.contains("addBtn")) operator = "add";
-        else if (btn.classList.contains("subBtn")) operator = "subtract";
-        else if (btn.classList.contains("multBtn")) operator = "multiply";
-        else operator = "divide";
+        if (btn.classList.contains("addBtn")) {
+            operator = "add";
+            display.textContent = num1 + " +";
+        }
+        else if (btn.classList.contains("subBtn")) {
+            operator = "subtract";
+            display.textContent = num1 + " +";
+        }
+        else if (btn.classList.contains("multBtn")) {
+            operator = "multiply";
+            display.textContent = num1 + " +";
+        }
+        else {
+            operator = "divide";
+            display.textContent = num1 + " +";
+        }
 
-        justCalculated = false; // ✅ NEW — ensures typing after operator is normal
+        justCalculated = false;
     });
 });
 
