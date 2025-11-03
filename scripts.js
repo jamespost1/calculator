@@ -23,6 +23,7 @@ function divide(a, b) {
 let num1 = "";
 let num2 = "";
 let operator = null;
+let justCalculated = false;
 
 // --------------------
 // Core Logic
@@ -64,6 +65,12 @@ const numberButtons = document.querySelectorAll(".number");
 // Number buttons
 numberButtons.forEach(button => {
   button.addEventListener("click", () => {
+    if(justCalculated && operator === null){
+        num1="";
+        display.textContent="";
+        justCalculated=false;
+    }
+    
     if (operator === null) {
       num1 += button.textContent;
       display.textContent = num1;
@@ -75,20 +82,25 @@ numberButtons.forEach(button => {
 });
 
 // Operator buttons
-addBtn.addEventListener("click", () => {
-  operator = "add";
-});
+[addBtn, subBtn, multBtn, divBtn].forEach(btn => {
+  btn.addEventListener("click", () => {
 
-subBtn.addEventListener("click", () => {
-  operator = "subtract";
-});
+    // ✅ NEW — allows chaining: automatically calculates previous result
+    if (num1 !== "" && num2 !== "" && operator) {
+      const result = operate(num1, operator, num2);
+      display.textContent = result;
+      num1 = result;
+      num2 = "";
+    }
 
-multBtn.addEventListener("click", () => {
-  operator = "multiply";
-});
+    // ✅ SAME as before — determine operator
+    if (btn.classList.contains("addBtn")) operator = "add";
+    else if (btn.classList.contains("subBtn")) operator = "subtract";
+    else if (btn.classList.contains("multBtn")) operator = "multiply";
+    else operator = "divide";
 
-divBtn.addEventListener("click", () => {
-  operator = "divide";
+    justCalculated = false; // ✅ NEW — ensures typing after operator is normal
+  });
 });
 
 // Equals button
