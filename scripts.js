@@ -11,7 +11,9 @@ function divide(a,b){
     return a/b;
 }
 
-let num1, operator, num2;
+let num1 = null;
+let num2 = null;
+let operator = null;
 
 function operate(a, operation, b){
     if(operation==="add"){
@@ -26,13 +28,12 @@ function operate(a, operation, b){
         return "ERROR";
     }
 }
-
+display = document.querySelector(".display");
 addBtn = document.querySelector(".addBtn");
 subBtn = document.querySelector(".subBtn");
 multBtn = document.querySelector(".multBtn");
 divBtn = document.querySelector(".divBtn");
 oper = document.querySelector(".oper");
-number = document.querySelector(".number");
 
 addBtn.addEventListener("click", () => {
     operator = "add";
@@ -45,4 +46,22 @@ multBtn.addEventListener("click", () => {
 });
 divBtn.addEventListener("click", () => {
     operator = "divide";
+});
+oper.addEventListener("click", () => {
+    let result=operate(num1, operator, num2);
+    display.textContent=result;
+});
+
+const numberButtons = document.querySelectorAll('.number');
+
+numberButtons.forEach(button => {
+  button.addEventListener('click', () => {
+    if(num1===null){
+        num1 = button.textContent; // or button.value if using <input>
+        display.textContent=num1; // do whatever you want with the number
+    } else {
+        num2 = button.textContent;
+        display.textContent=num2;
+    }
+  });
 });
