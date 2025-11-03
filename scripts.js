@@ -26,3 +26,23 @@ function operate(a, operation, b){
         return "ERROR";
     }
 }
+
+addBtn = document.querySelector(".addBtn");
+subBtn = document.querySelector(".subBtn");
+multBtn = document.querySelector(".multBtn");
+divBtn = document.querySelector(".divBtn");
+oper = document.querySelector(".oper");
+number = document.querySelector(".number");
+
+addBtn.addEventListener("click", () => {
+    operator = "add";
+});
+subBtn.addEventListener("click", () => {
+    operator = "subtract";
+});
+multBtn.addEventListener("click", () => {
+    operator = "multiply";
+});
+divBtn.addEventListener("click", () => {
+    operator = "divide";
+});
