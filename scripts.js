@@ -10,3 +10,19 @@ function multiply(a,b){
 function divide(a,b){
     return a/b;
 }
+
+let num1, operator, num2;
+
+function operate(a, operation, b){
+    if(operation==="add"){
+        return add(a,b);
+    } else if(operation==="subtract"){
+        return subtract(a,b);
+    } else if(operation==="multiply"){
+        return multiply(a,b);
+    } else if(operation==="divide"){
+        return divide(a,b);
+    } else {
+        return "ERROR";
+    }
+}
