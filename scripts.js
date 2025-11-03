@@ -2,19 +2,19 @@
 // Math Operation Functions
 // --------------------
 function add(a, b) {
-  return a + b;
+    return a + b;
 }
 
 function subtract(a, b) {
-  return a - b;
+    return a - b;
 }
 
 function multiply(a, b) {
-  return a * b;
+    return a * b;
 }
 
 function divide(a, b) {
-  return a / b;
+    return a / b;
 }
 
 // --------------------
@@ -29,21 +29,21 @@ let justCalculated = false;
 // Core Logic
 // --------------------
 function operate(a, operation, b) {
-  a = parseFloat(a);
-  b = parseFloat(b);
+    a = parseFloat(a);
+    b = parseFloat(b);
 
-  switch (operation) {
-    case "add":
-      return add(a, b);
-    case "subtract":
-      return subtract(a, b);
-    case "multiply":
-      return multiply(a, b);
-    case "divide":
-      return divide(a, b);
-    default:
-      return "ERROR";
-  }
+    switch (operation) {
+        case "add":
+            return add(a, b);
+        case "subtract":
+            return subtract(a, b);
+        case "multiply":
+            return multiply(a, b);
+        case "divide":
+            return divide(a, b);
+        default:
+            return "ERROR";
+    }
 }
 
 // --------------------
@@ -64,59 +64,57 @@ const numberButtons = document.querySelectorAll(".number");
 
 // Number buttons
 numberButtons.forEach(button => {
-  button.addEventListener("click", () => {
-    if(justCalculated && operator === null){
-        num1="";
-        display.textContent="";
-        justCalculated=false;
-    }
-    
-    if (operator === null) {
-      num1 += button.textContent;
-      display.textContent = num1;
-    } else {
-      num2 += button.textContent;
-      display.textContent = num2;
-    }
-  });
+    button.addEventListener("click", () => {
+        if (justCalculated && operator === null) {
+            num1 = "";
+            display.textContent = "";
+            justCalculated = false;
+        }
+
+        if (operator === null) {
+            num1 += button.textContent;
+            display.textContent = num1;
+        } else {
+            num2 += button.textContent;
+            display.textContent = num2;
+        }
+    });
 });
 
 // Operator buttons
 [addBtn, subBtn, multBtn, divBtn].forEach(btn => {
-  btn.addEventListener("click", () => {
+    btn.addEventListener("click", () => {
 
-    // ✅ NEW — allows chaining: automatically calculates previous result
-    if (num1 !== "" && num2 !== "" && operator) {
-      const result = operate(num1, operator, num2);
-      display.textContent = result;
-      num1 = result;
-      num2 = "";
-    }
+        if (num1 !== "" && num2 !== "" && operator) {
+            const result = operate(num1, operator, num2);
+            display.textContent = result;
+            num1 = result;
+            num2 = "";
+        }
 
-    // ✅ SAME as before — determine operator
-    if (btn.classList.contains("addBtn")) operator = "add";
-    else if (btn.classList.contains("subBtn")) operator = "subtract";
-    else if (btn.classList.contains("multBtn")) operator = "multiply";
-    else operator = "divide";
+        if (btn.classList.contains("addBtn")) operator = "add";
+        else if (btn.classList.contains("subBtn")) operator = "subtract";
+        else if (btn.classList.contains("multBtn")) operator = "multiply";
+        else operator = "divide";
 
-    justCalculated = false; // ✅ NEW — ensures typing after operator is normal
-  });
+        justCalculated = false; // ✅ NEW — ensures typing after operator is normal
+    });
 });
 
 // Equals button
 oper.addEventListener("click", () => {
-  if (num1 !== "" && num2 !== "" && operator) {
-    const result = operate(num1, operator, num2);
-    display.textContent = result;
-    num1 = result;
-    num2 = "";
-  }
+    if (num1 !== "" && num2 !== "" && operator) {
+        const result = operate(num1, operator, num2);
+        display.textContent = result;
+        num1 = result;
+        num2 = "";
+    }
 });
 
 // Clear button
 clearBtn.addEventListener("click", () => {
-  num1 = "";
-  num2 = "";
-  operator = null;
-  display.textContent = "";
+    num1 = "";
+    num2 = "";
+    operator = null;
+    display.textContent = "";
 });
